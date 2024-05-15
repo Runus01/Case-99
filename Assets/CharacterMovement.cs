@@ -4,31 +4,54 @@ using UnityEngine;
 
 public class CharacterMovement : MonoBehaviour
 {
-    void Update ()
+        // Define boundaries
+    private float minX = -4f;
+    private float maxX = 4f;
+    private float minY = -4f;
+    private float maxY = 2f;
+
+     // Define movement speed
+    public float speed = 5f;
+    void Update()
+    {
+        Vector3 position = this.transform.position;
+
+        // Move left
+        if (Input.GetKey(KeyCode.LeftArrow))
         {
-                if (Input.GetKeyDown(KeyCode.LeftArrow))
-                {
-                        Vector3 position = this.transform.position;
-                        position.x--;
-                        this.transform.position = position;
-                }
-                if (Input.GetKeyDown(KeyCode.RightArrow))
-                {
-                        Vector3 position = this.transform.position;
-                        position.x++;
-                        this.transform.position = position;
-                }
-                if (Input.GetKeyDown(KeyCode.UpArrow))
-                {
-                        Vector3 position = this.transform.position;
-                        position.y++;
-                        this.transform.position = position;
-                }
-                if (Input.GetKeyDown(KeyCode.DownArrow))
-                {
-                        Vector3 position = this.transform.position;
-                        position.y--;
-                        this.transform.position = position;
-                }
+            if (position.x > minX)
+            {
+                position.x -= speed * Time.deltaTime;
+            }
         }
+
+        // Move right
+        if (Input.GetKey(KeyCode.RightArrow))
+        {
+            if (position.x < maxX)
+            {
+                position.x += speed * Time.deltaTime;
+            }
+        }
+
+        // Move up
+        if (Input.GetKey(KeyCode.UpArrow))
+        {
+            if (position.y < maxY)
+            {
+                position.y += speed * Time.deltaTime;
+            }
+        }
+
+        // Move down
+        if (Input.GetKey(KeyCode.DownArrow))
+        {
+            if (position.y > minY)
+            {
+                position.y -= speed * Time.deltaTime;
+            }
+        }
+
+        this.transform.position = position;
+    }
 }

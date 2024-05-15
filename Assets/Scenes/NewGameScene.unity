@@ -131,6 +131,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1476487164210461308, guid: 3dbae821c9bd40d498d7c7d73517c0e3, type: 3}
+      propertyPath: m_Name
+      value: Door
+      objectReference: {fileID: 0}
     - target: {fileID: 3640054828123798906, guid: 3dbae821c9bd40d498d7c7d73517c0e3, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3
@@ -420,6 +424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fe66b01fff0454449587af394433186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speed: 5
 --- !u!212 &1608401264
 SpriteRenderer:
   m_ObjectHideFlags: 0
