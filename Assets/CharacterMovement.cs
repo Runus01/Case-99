@@ -5,10 +5,10 @@ using UnityEngine;
 public class CharacterMovement : MonoBehaviour
 {
         // Define boundaries
-    private float minX = -4f;
+    private float minX = -4.15f;
     private float maxX = 4f;
     private float minY = -4f;
-    private float maxY = 2f;
+    private float maxY = 2.5f;
 
      // Define movement speed
     public float speed = 5f;

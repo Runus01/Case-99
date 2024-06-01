@@ -187,6 +187,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: New Palette
       objectReference: {fileID: 0}
+    - target: {fileID: 8723871082605194263, guid: 3dbae821c9bd40d498d7c7d73517c0e3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
