@@ -10,26 +10,26 @@ public class Menu : MonoBehaviour
      SceneManager.LoadScene(sceneName);
  }*/
     // Called when we click the "New Game" button.
-    public void OnNewGameButton ()
+    public void OnNewGameButton()
     {
        // StartCoroutine(LoadSceneAfterDelay("1", 0.2f));
         SceneManager.LoadScene(1);
     }
 
     // Called when we click the "Load Game" button.
-    public void OnLoadGameButton ()
+    public void OnLoadGameButton()
     {
         SceneManager.LoadScene(2);
     }
 
     // Called when we click the "Settings" button.
-    public void OnSettingsButton ()
+    public void OnSettingsButton()
     {
         SceneManager.LoadScene(3);
     }
 
     // Called when we click the "Quit" button.
-    public void OnQuitButton ()
+    public void OnQuitButton()
     {
         Application.Quit();
     }
