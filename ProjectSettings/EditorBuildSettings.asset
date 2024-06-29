@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SettingsScene.unity
     guid: e0cbcca17deb7e54580f50cfc50bbaae
+  - enabled: 1
+    path: Assets/Scenes/Level_1.unity
+    guid: daf5e85ed4d7c7a4fba2f9d0aebfecfa
   m_configObjects:
     com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 85cb84c45a456024abc620c39192324b, type: 2}
