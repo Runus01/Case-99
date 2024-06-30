@@ -1,11 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class CharMovement : MonoBehaviour {
     private Animator animator;
 
-     // Define movement speed
+     //Movement speed
     public float speed = 5f;
 
     // Store the default local scale for flipping
@@ -14,7 +14,7 @@ public class CharMovement : MonoBehaviour {
     void Start()
     {
         animator = GetComponent<Animator>();
-        originalScale = transform.localScale; //impt!
+        originalScale = transform.localScale; //impt for flipping!!
     }
     void Update() {
         Vector3 position = this.transform.position;
@@ -25,8 +25,6 @@ public class CharMovement : MonoBehaviour {
             transform.localScale = new Vector3(-Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
             position.x -= speed * Time.deltaTime;
             animator.SetBool("isRunning", true);
-        } else {
-            animator.SetBool("isRunning", false);
         }
 
         // Move right
@@ -34,8 +32,6 @@ public class CharMovement : MonoBehaviour {
             transform.localScale = new Vector3(Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
             position.x += speed * Time.deltaTime;
             animator.SetBool("isRunning", true);
-        } else {
-            animator.SetBool("isRunning", false);
         }
 
         // Move up
@@ -43,18 +39,41 @@ public class CharMovement : MonoBehaviour {
             transform.localScale = new Vector3(originalScale.x, Mathf.Abs(originalScale.y), originalScale.z);
             position.y += speed * Time.deltaTime;
             animator.SetBool("isRunning", true);
-        } else {
-            animator.SetBool("isRunning", false);
         }
 
         // Move down
         if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) {
             position.y -= speed * Time.deltaTime;
             animator.SetBool("isRunning", true);
-        } else {
-            animator.SetBool("isRunning", false);
         }
     this.transform.position = position;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Enemies") {
+            //when colliding with gameobject tagged with enemy, the game restarts automatically 
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        if (collision.gameObject.tag == "GameController") {
+            LoadNextScene();
+        }
+    }
+
+    void LoadNextScene()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        int nextSceneIndex = currentSceneIndex + 1;
+
+        if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
+        {
+            SceneManager.LoadScene(nextSceneIndex);
+        }
+        else
+        {
+            Debug.Log("Next scene index is out of range.");
+        }
     }
 }
 
