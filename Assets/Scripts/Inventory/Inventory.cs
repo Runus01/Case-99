@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
 public class Inventory : MonoBehaviour {
+    /*
     public GameObject player;
     public Player playerScript;
     public Dictionary<int, Item> dict;
@@ -33,5 +35,6 @@ public class Inventory : MonoBehaviour {
     void useItem() {
         //dict[id].use()
     }
+    */
 }
 
