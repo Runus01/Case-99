@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class InventoryManager : MonoBehaviour {
     public GameObject InventoryMenu;
-    private bool isActive;
+    public bool isActive;
     public ItemSlot[] itemSlot;
     
     // Start is called before the first frame update

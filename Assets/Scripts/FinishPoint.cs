@@ -11,6 +11,7 @@ public class FinishPoint : MonoBehaviour {
     [SerializeField] bool goNextLevel;
     [SerializeField] string levelName;
 
+    
     void NextLevel() {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         int nextSceneIndex = currentSceneIndex + 1;

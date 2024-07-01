@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour {
     public GameObject pauseMenu;
+    public InventoryManager inventoryManager;
     public static bool isPaused;
     // Start is called before the first frame update
     void Start() {
@@ -35,7 +36,8 @@ public class PauseMenu : MonoBehaviour {
     }
 
     public void Inventory() {
-        Time.timeScale = 1f;
+        Time.timeScale = 0;
+        inventoryManager.InventoryMenu.SetActive(true);
     }
 
     public void GoToMainMenu() {

@@ -4,11 +4,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 public class Menu : MonoBehaviour
 {
-    /*public IEnumerator LoadSceneAfterDelay(string sceneName, float seconds)
- {
-     yield return new WaitForSeconds(seconds);
-     SceneManager.LoadScene(sceneName);
- }*/
     // Called when we click the "New Game" button.
     public void OnNewGameButton()
     {
@@ -19,13 +14,13 @@ public class Menu : MonoBehaviour
     // Called when we click the "Load Game" button.
     public void OnLoadGameButton()
     {
-        SceneManager.LoadScene(2);
+        SceneManager.LoadScene("LoadGameScene");
     }
 
     // Called when we click the "Settings" button.
     public void OnSettingsButton()
     {
-        SceneManager.LoadScene(3);
+        SceneManager.LoadScene("SettingsScene");
     }
 
     // Called when we click the "Quit" button.
