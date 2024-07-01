@@ -1,0 +1,79 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+public class CharMovement : MonoBehaviour {
+    private Animator animator;
+
+     //Movement speed
+    public float speed = 5f;
+
+    // Store the default local scale for flipping
+    private Vector3 originalScale;
+
+    void Start()
+    {
+        animator = GetComponent<Animator>();
+        originalScale = transform.localScale; //impt for flipping!!
+    }
+    void Update() {
+        Vector3 position = this.transform.position;
+        animator.SetBool("isRunning", false);
+
+        // Move left
+        if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) {
+            transform.localScale = new Vector3(-Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
+            position.x -= speed * Time.deltaTime;
+            animator.SetBool("isRunning", true);
+        }
+
+        // Move right
+        if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) {
+            transform.localScale = new Vector3(Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
+            position.x += speed * Time.deltaTime;
+            animator.SetBool("isRunning", true);
+        }
+
+        // Move up
+        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) {
+            transform.localScale = new Vector3(originalScale.x, Mathf.Abs(originalScale.y), originalScale.z);
+            position.y += speed * Time.deltaTime;
+            animator.SetBool("isRunning", true);
+        }
+
+        // Move down
+        if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) {
+            position.y -= speed * Time.deltaTime;
+            animator.SetBool("isRunning", true);
+        }
+    this.transform.position = position;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Enemies") {
+            //when colliding with gameobject tagged with enemy, the game restarts automatically 
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        if (collision.gameObject.tag == "GameController") {
+            LoadNextScene();
+        }
+    }
+
+    void LoadNextScene()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        int nextSceneIndex = currentSceneIndex + 1;
+
+        if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
+        {
+            SceneManager.LoadScene(nextSceneIndex);
+        }
+        else
+        {
+            Debug.Log("Next scene index is out of range.");
+        }
+    }
+}
+
