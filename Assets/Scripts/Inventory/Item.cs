@@ -21,10 +21,6 @@ public class Item : MonoBehaviour {
         inventoryManager = GameObject.Find("InventoryCanvas").GetComponent<InventoryManager>();
     }
 
-    void Update() {
-
-    }
-
     private void OnCollisionEnter2D(Collision2D collision) {
         if (collision.gameObject.tag == "Player") {
             inventoryManager.AddItem(itemName, quantity, sprite);
