@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using TMPro.Examples;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,7 +17,7 @@ public class InventoryManager : MonoBehaviour {
 
     // Update is called once per frame
     void Update() {
-        if (Input.GetKeyDown(KeyCode.I) && isActive) {
+        if ((Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Escape)) && isActive) {
             Time.timeScale = 1;
             InventoryMenu.SetActive(false);
             isActive = false;
@@ -25,6 +26,12 @@ public class InventoryManager : MonoBehaviour {
             InventoryMenu.SetActive(true);
             isActive = true;
         }
+    }
+
+    public void OpenInventory() {
+        Time.timeScale = 0;
+        InventoryMenu.SetActive(true);
+        isActive = true;
     }
 
     public bool IsPresent(string str) {

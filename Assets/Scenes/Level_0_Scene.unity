@@ -314,6 +314,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   InventoryMenu: {fileID: 712242524}
+  isActive: 0
   itemSlot:
   - {fileID: 425574543}
   - {fileID: 1427572552}
