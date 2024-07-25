@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using TMPro.Examples;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,6 +9,8 @@ public class InventoryManager : MonoBehaviour {
     public GameObject InventoryMenu;
     public bool isActive;
     public ItemSlot[] itemSlot;
+
+    public ItemSO[] itemSOs;
     
     // Start is called before the first frame update
     void Start() {
@@ -16,15 +19,23 @@ public class InventoryManager : MonoBehaviour {
 
     // Update is called once per frame
     void Update() {
-        if (Input.GetKeyDown(KeyCode.I) && isActive) {
-            Time.timeScale = 1;
-            InventoryMenu.SetActive(false);
-            isActive = false;
+        if ((Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Escape)) && isActive) {
+            CloseInventory();
         } else if (Input.GetKeyDown(KeyCode.I) && !isActive) {
-            Time.timeScale = 0;
-            InventoryMenu.SetActive(true);
-            isActive = true;
+            OpenInventory();
         }
+    }
+
+    public void OpenInventory() {
+        Time.timeScale = 0;
+        InventoryMenu.SetActive(true);
+        isActive = true;
+    }
+
+    public void CloseInventory() {
+        Time.timeScale = 1;
+        InventoryMenu.SetActive(false);
+        isActive = false;
     }
 
     public bool IsPresent(string str) {
@@ -36,14 +47,35 @@ public class InventoryManager : MonoBehaviour {
         return false;
     }
 
-    public void AddItem(string itemName, int quantity, Sprite itemSprite) {
+    /*
+    public void UseItem(string itemName) {
+        for (int i = 0; i < itemSOs.Length; i++) {
+            if (itemSOs[i].itemName == itemName) {
+                itemSOs[i].UseItem();
+            }
+        }
+    }
+    */
+
+    public int AddItem(string itemName, int quantity, Sprite itemSprite, string itemDescription) {
         // Debug.Log("itemName = " + itemName + "quantity = " + quantity + "itemSprite = " + itemSprite);
 
         for (int i = 0; i < itemSlot.Length; i++) {
-            if (itemSlot[i].isFull == false) {
-                itemSlot[i].AddItem(itemName, quantity, itemSprite);
-                return;
+            if (!itemSlot[i].isFull && itemSlot[i].name == name || itemSlot[i].quantity == 0) {
+                int leftOverItems = itemSlot[i].AddItem(itemName, quantity, itemSprite, itemDescription);
+                if (leftOverItems > 0) {
+                    leftOverItems = AddItem(itemName, leftOverItems, itemSprite, itemDescription);
+                }
+                return leftOverItems;
             }
+        }
+        return quantity;
+    }
+
+    public void DeselectAllSlots() {
+        for (int i = 0; i < itemSlot.Length; i++) {
+            itemSlot[i].selectedShader.SetActive(false);
+            itemSlot[i].thisItemSelected = false;
         }
     }
 }
