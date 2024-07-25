@@ -461,6 +461,7 @@ MonoBehaviour:
   - {fileID: 85974151}
   - {fileID: 510201182}
   - {fileID: 1893775139}
+  itemSOs: []
 --- !u!1001 &121037147
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1674,7 +1675,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textComponent: {fileID: 1843067039}
   lines:
-  - "???: \u201CW-Where am I?\u201D"
+  - "\u201CW-Where am I?\u201D"
   - I slowly opened my eyes. A heavy cloud over my mind as though I had been lost
     in oblivion,
   - "drifting in and out of consciousness, for a long time\u2026"
@@ -1683,7 +1684,7 @@ MonoBehaviour:
   - "I was on a bed at one end of the room\u2026"
   - "\u2026 and there was a distinct pungent smell here."
   - With a sickening feeling, I realised that this was a hospital room.
-  - "???: \u201CWhy am I here\u2026?\u201D"
+  - "\u201CWhy am I here\u2026?\u201D"
   - Looking around, it appeared more like a prison cell than a ward.
   - There were no windows here and the small room was empty save for my bed
   - and two tables against the walls carrying various medical equipment.
@@ -1692,15 +1693,15 @@ MonoBehaviour:
     and there.
   - People appeared in them but their faces were too blurry to make out.
   - "With a gasp, I tried to recall something about myself\u2026"
-  - "???: \u201CMy name is\u2026\u201D"
-  - "Elaina: \u201CElaina.\u201D"
-  - "Elaina: \u201CI live in Republic City with my younger brother, Avery\u2026\u201D"
-  - "Elaina: \u201CMy parents\u2026\u201D"
-  - "Elaina: \u201Care no more. There was a plague that destroyed everything\u2026\u201D"
+  - "\u201CMy name is\u2026\u201D"
+  - "\u201CElaina.\u201D"
+  - "\u201CI live in Republic City with my younger brother, Avery\u2026\u201D"
+  - "\u201CMy parents\u2026\u201D"
+  - "\u201Care no more. There was a plague that destroyed everything\u2026\u201D"
   - That was all I could recall.
   - "Suppressing my grief and fear, I firmly decide that I can\u2019t stay here. "
   - I have to get to Avery. He is the only family I have left.
-  - "Elaina: \u201CLet\u2019s get out of this place.\u201D"
+  - "\u201CLet\u2019s get out of this place.\u201D"
   textSpeed: 0.05
 --- !u!1 &650530090
 GameObject:
