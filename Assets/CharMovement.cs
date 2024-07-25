@@ -17,6 +17,7 @@ public class CharMovement : MonoBehaviour {
         originalScale = transform.localScale; //impt for flipping!!
     }
     void Update() {
+
         Vector3 position = this.transform.position;
         animator.SetBool("isRunning", false);
 
@@ -28,21 +29,21 @@ public class CharMovement : MonoBehaviour {
         }
 
         // Move right
-        if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) {
+        else if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) {
             transform.localScale = new Vector3(Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
             position.x += speed * Time.deltaTime;
             animator.SetBool("isRunning", true);
         }
 
         // Move up
-        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) {
+        else if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) {
             transform.localScale = new Vector3(originalScale.x, Mathf.Abs(originalScale.y), originalScale.z);
             position.y += speed * Time.deltaTime;
             animator.SetBool("isRunning", true);
         }
 
         // Move down
-        if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) {
+        else if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) {
             position.y -= speed * Time.deltaTime;
             animator.SetBool("isRunning", true);
         }
