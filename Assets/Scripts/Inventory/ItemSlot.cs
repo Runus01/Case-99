@@ -3,14 +3,20 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
-public class ItemSlot : MonoBehaviour {
+public class ItemSlot : MonoBehaviour, IPointerClickHandler {
     
     //=======ITEM DATA=======//
     public string itemName;
     public int quantity;
     public Sprite itemSprite;
     public bool isFull;
+    public string itemDescription;
+    public Sprite emptySprite;
+
+    [SerializeField]
+    public int maxNumberOfItems;
 
     //=======ITEM SLOT=======//
     [SerializeField]
@@ -19,26 +25,83 @@ public class ItemSlot : MonoBehaviour {
     [SerializeField]
     private Image itemImage;
 
-    public void AddItem(string itemName, int quantity, Sprite itemSprite) {
-        this.itemName = itemName;
-        this.quantity = quantity;
-        this.itemSprite = itemSprite;
-        isFull = true;
-
-        quantityText.text = quantity.ToString();
-        quantityText.enabled = true;
-        itemImage.sprite = itemSprite;
-    }
+    //====ITEM DESCRIPTION SLOT====//
+    public Image itemDescriptionImage;
+    public TMP_Text ItemDescriptionNameText;
+    public TMP_Text ItemDescriptionText;
 
 
+
+    public GameObject selectedShader;
+    public bool thisItemSelected;
+
+    private InventoryManager inventoryManager;
 
     // Start is called before the first frame update
     void Start() {
-        
+        inventoryManager = GameObject.Find("InventoryCanvas").GetComponent<InventoryManager>();
     }
 
-    // Update is called once per frame
-    void Update() {
-        
+    public int AddItem(string itemName, int quantity, Sprite itemSprite, string itemDescription) {
+        // Check if the slot is already full
+        if (isFull) {
+            return quantity;
+        }
+
+        // Update NAME
+        this.itemName = itemName;
+
+        // Update IMAGE
+        this.itemSprite = itemSprite;
+        itemImage.sprite = itemSprite;
+
+        // Update DESCRIPTION
+        this.itemDescription = itemDescription;
+        isFull = true;
+
+        // Update QUANTITY
+        this.quantity += quantity;
+        if (this.quantity >= maxNumberOfItems) {
+            quantityText.text = maxNumberOfItems.ToString();
+            quantityText.enabled = true;
+            isFull = true;
+
+            // Return the LEFTOVERS
+            int extraItems = this.quantity - maxNumberOfItems;
+            this.quantity = maxNumberOfItems;
+            return extraItems;
+        }
+
+        // Update QUANTITY TEXT
+        quantityText.text = this.quantity.ToString();
+        quantityText.enabled = true;
+
+        return 0;
     }
+
+    public void OnPointerClick(PointerEventData eventData) {
+        if (eventData.button == PointerEventData.InputButton.Left) {
+            OnLeftClick();
+        }
+        if (eventData.button == PointerEventData.InputButton.Right) {
+            OnRightClick();
+        }
+    }
+
+    public void OnLeftClick() {
+        inventoryManager.DeselectAllSlots();
+        selectedShader.SetActive(true);
+        thisItemSelected = true;
+        ItemDescriptionNameText.text = itemName;
+        ItemDescriptionText.text = itemDescription;
+        itemDescriptionImage.sprite = itemSprite;
+        if (itemDescriptionImage.sprite == null) {
+            itemDescriptionImage.sprite = emptySprite;
+        }
+    }
+
+    public void OnRightClick() {
+
+    }
+
 }

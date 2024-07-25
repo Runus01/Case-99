@@ -12,6 +12,10 @@ public class Item : MonoBehaviour {
     [SerializeField]
     private Sprite sprite;
 
+    [TextArea]
+    [SerializeField]
+    private string itemDescription;
+
     private InventoryManager inventoryManager;
     
     // public delegate void effect();
@@ -23,8 +27,12 @@ public class Item : MonoBehaviour {
 
     private void OnCollisionEnter2D(Collision2D collision) {
         if (collision.gameObject.tag == "Player") {
-            inventoryManager.AddItem(itemName, quantity, sprite);
-            Destroy(gameObject);
+            int leftOverItems = inventoryManager.AddItem(itemName, quantity, sprite, itemDescription);
+            if (leftOverItems <= 0) {
+                Destroy(gameObject);
+            } else {
+                quantity = leftOverItems;
+            }
         }
     }
 }
