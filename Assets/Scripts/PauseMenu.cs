@@ -41,6 +41,11 @@ public class PauseMenu : MonoBehaviour {
         inventoryManager.OpenInventory();
     }
 
+    public void GoToSettings() {
+        Time.timeScale = 1f; 
+        SceneManager.LoadScene("SettingsScene");
+    }
+    
     public void GoToMainMenu() {
         Time.timeScale = 1f; 
         SceneManager.LoadScene("Menu");
