@@ -89,15 +89,36 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler {
     }
 
     public void OnLeftClick() {
-        inventoryManager.DeselectAllSlots();
-        selectedShader.SetActive(true);
-        thisItemSelected = true;
-        ItemDescriptionNameText.text = itemName;
-        ItemDescriptionText.text = itemDescription;
-        itemDescriptionImage.sprite = itemSprite;
-        if (itemDescriptionImage.sprite == null) {
-            itemDescriptionImage.sprite = emptySprite;
+        // If an item is selected & usable, left-clicking again on the item 
+        // will enable the player to use the item
+        if (thisItemSelected) {
+            bool usable = inventoryManager.UseItem(itemName);
+            this.quantity -= 1;
+            quantityText.text = this.quantity.ToString();
+            if (this.quantity <= 0) {
+                EmptySlot();
+            }
+        } else {
+            // If item is not yet selected, left-clicking will enable the player to select it
+            inventoryManager.DeselectAllSlots();
+            selectedShader.SetActive(true);
+            thisItemSelected = true;
+            ItemDescriptionNameText.text = itemName;
+            ItemDescriptionText.text = itemDescription;
+            itemDescriptionImage.sprite = itemSprite;
+            if (itemDescriptionImage.sprite == null) {
+                itemDescriptionImage.sprite = emptySprite;
+            }
         }
+    }
+
+    private void EmptySlot() {
+        quantityText.enabled = false;
+        itemImage.sprite = emptySprite;
+
+        ItemDescriptionNameText.text = "";
+        ItemDescriptionText.text = "";
+        itemDescriptionImage.sprite = emptySprite;
     }
 
     public void OnRightClick() {

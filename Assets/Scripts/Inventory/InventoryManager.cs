@@ -47,7 +47,6 @@ public class InventoryManager : MonoBehaviour {
         return false;
     }
 
-    /*
     public void UseItem(string itemName) {
         for (int i = 0; i < itemSOs.Length; i++) {
             if (itemSOs[i].itemName == itemName) {
@@ -55,7 +54,6 @@ public class InventoryManager : MonoBehaviour {
             }
         }
     }
-    */
 
     public int AddItem(string itemName, int quantity, Sprite itemSprite, string itemDescription) {
         // Debug.Log("itemName = " + itemName + "quantity = " + quantity + "itemSprite = " + itemSprite);

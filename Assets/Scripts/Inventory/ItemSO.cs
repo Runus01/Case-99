@@ -8,17 +8,22 @@ public class ItemSO : ScriptableObject {
     public StatToChange statToChange = new StatToChange();
     public int amountToChangeStat;
 
-    /*
     public void UseItem() {
         if (statToChange == StatToChange.health) {
-            GameObject.Find("HealthManager").GetComponent<PlayerHealth>().ChangeHealth(amountToChangeStat);
+            PlayerHealth playerHealth = GameObject.Find("HealthManager").GetComponent<PlayerHealth>();
+            if (playerHealth.health == playerHealth.maxHealth) {
+                return false;
+            } else {
+                playerHealth.RestoreHealth(amountToChangeStat);
+                return true;
+            }
+            playerHealth.RestoreHealth(amountToChangeStat);
         }
 
         if (statToChange == StatToChange.battery) {
             GameObject.Find("BatteryManager").GetComponent<PlayerBattery>().ChangeBattery(amountToChangeStat);
         }
     }
-    */
 
 
     public enum StatToChange {

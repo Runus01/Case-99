@@ -461,7 +461,11 @@ MonoBehaviour:
   - {fileID: 85974151}
   - {fileID: 510201182}
   - {fileID: 1893775139}
-  itemSOs: []
+  itemSOs:
+  - {fileID: 11400000, guid: a050b9f7b97d81640bfb299ea6c5edf8, type: 2}
+  - {fileID: 11400000, guid: 9eb128984de522b4db9c789cf5659714, type: 2}
+  - {fileID: 11400000, guid: 821e1136f85ed444f8039aeec89f7d2e, type: 2}
+  - {fileID: 11400000, guid: 53192fb09f879d749a6416c5166b66ec, type: 2}
 --- !u!1001 &121037147
 PrefabInstance:
   m_ObjectHideFlags: 0
