@@ -93,10 +93,12 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler {
         // will enable the player to use the item
         if (thisItemSelected) {
             bool usable = inventoryManager.UseItem(itemName);
-            this.quantity -= 1;
-            quantityText.text = this.quantity.ToString();
-            if (this.quantity <= 0) {
-                EmptySlot();
+            if (usable) {
+                this.quantity -= 1;
+                quantityText.text = this.quantity.ToString();
+                if (this.quantity <= 0) {
+                    EmptySlot();
+                }
             }
         } else {
             // If item is not yet selected, left-clicking will enable the player to select it

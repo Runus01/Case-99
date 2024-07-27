@@ -8,7 +8,11 @@ public class ItemSO : ScriptableObject {
     public StatToChange statToChange = new StatToChange();
     public int amountToChangeStat;
 
-    public void UseItem() {
+    public bool UseItem() {
+        if (statToChange == StatToChange.none) {
+            return false;
+        }
+
         if (statToChange == StatToChange.health) {
             PlayerHealth playerHealth = GameObject.Find("HealthManager").GetComponent<PlayerHealth>();
             if (playerHealth.health == playerHealth.maxHealth) {
@@ -17,12 +21,10 @@ public class ItemSO : ScriptableObject {
                 playerHealth.RestoreHealth(amountToChangeStat);
                 return true;
             }
-            playerHealth.RestoreHealth(amountToChangeStat);
+        } else if (statToChange == StatToChange.battery) {
+            // GameObject.Find("BatteryManager").GetComponent<PlayerBattery>().ChangeBattery(amountToChangeStat);
         }
-
-        if (statToChange == StatToChange.battery) {
-            GameObject.Find("BatteryManager").GetComponent<PlayerBattery>().ChangeBattery(amountToChangeStat);
-        }
+        return false;
     }
 
 
