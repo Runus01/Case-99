@@ -43,7 +43,8 @@ public class PauseMenu : MonoBehaviour {
 
     public void GoToSettings() {
         Time.timeScale = 1f; 
-        SceneManager.LoadScene("SettingsScene");
+        //SceneManager.LoadScene("SettingsScene");
+        SceneController.LoadScene("SettingsScene");
     }
     
     public void GoToMainMenu() {
