@@ -11,10 +11,13 @@ public class InventoryManager : MonoBehaviour {
     public ItemSlot[] itemSlot;
 
     public ItemSO[] itemSOs;
+
+    private AudioSource buttonClickSound;
     
     // Start is called before the first frame update
     void Start() {
         InventoryMenu.SetActive(false);
+        buttonClickSound = GameObject.Find("InventoryCanvas").GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -27,12 +30,14 @@ public class InventoryManager : MonoBehaviour {
     }
 
     public void OpenInventory() {
+        buttonClickSound.Play();
         Time.timeScale = 0;
         InventoryMenu.SetActive(true);
         isActive = true;
     }
 
     public void CloseInventory() {
+        buttonClickSound.Play();
         Time.timeScale = 1;
         InventoryMenu.SetActive(false);
         isActive = false;

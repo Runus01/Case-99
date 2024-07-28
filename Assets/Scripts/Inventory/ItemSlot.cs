@@ -31,15 +31,17 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler {
     public TMP_Text ItemDescriptionText;
 
 
-
     public GameObject selectedShader;
     public bool thisItemSelected;
 
     private InventoryManager inventoryManager;
 
+    private AudioSource buttonClickSound;
+
     // Start is called before the first frame update
     void Start() {
         inventoryManager = GameObject.Find("InventoryCanvas").GetComponent<InventoryManager>();
+        buttonClickSound = GameObject.Find("InventoryCanvas").GetComponent<AudioSource>();
     }
 
     public int AddItem(string itemName, int quantity, Sprite itemSprite, string itemDescription) {
@@ -92,6 +94,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler {
         // If an item is selected & usable, left-clicking again on the item 
         // will enable the player to use the item
         if (thisItemSelected) {
+            buttonClickSound.Play();
             bool usable = inventoryManager.UseItem(itemName);
             if (usable) {
                 this.quantity -= 1;
@@ -102,6 +105,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler {
             }
         } else {
             // If item is not yet selected, left-clicking will enable the player to select it
+            buttonClickSound.Play();
             inventoryManager.DeselectAllSlots();
             selectedShader.SetActive(true);
             thisItemSelected = true;
@@ -124,6 +128,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler {
     }
 
     public void OnRightClick() {
+        
 
     }
 
