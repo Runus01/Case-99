@@ -7,6 +7,9 @@ public class CharMovement : MonoBehaviour {
 
     private AudioSource movementSound;
 
+    public Health playerHealth;
+    private bool isImmune = false;
+
      //Movement speed
     public float speed = 5f;
 
@@ -18,6 +21,8 @@ public class CharMovement : MonoBehaviour {
         animator = GetComponent<Animator>();
         movementSound = GetComponent<AudioSource>();
         originalScale = transform.localScale; //impt for flipping!!
+
+        playerHealth = GameObject.Find("Player (Elaina)").GetComponent<Health>();
     }
     void Update() {
 
@@ -64,14 +69,23 @@ public class CharMovement : MonoBehaviour {
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Enemies") {
-            //when colliding with gameobject tagged with enemy, the game restarts automatically 
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        if (collision.gameObject.tag == "Enemies" && !isImmune) {
+            //when colliding with gameobject tagged with enemy, the player takes one point of damage
+            playerHealth.TakeDmg(1);
+            // Start the immunity period
+            StartCoroutine(ImmunityCoroutine());
         }
 
         if (collision.gameObject.tag == "GameController") {
             LoadNextScene();
         }
+    }
+
+    private IEnumerator ImmunityCoroutine() {
+        isImmune = true;
+        // Wait for 1 second
+        yield return new WaitForSeconds(1);
+        isImmune = false;
     }
 
     void LoadNextScene()

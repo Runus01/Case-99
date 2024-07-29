@@ -13,15 +13,33 @@ public class InventoryManager : MonoBehaviour {
     public ItemSO[] itemSOs;
 
     private AudioSource buttonClickSound;
+
+    public GameObject inventoryTutorial;
+    private bool tutorialShown;
     
     // Start is called before the first frame update
     void Start() {
         InventoryMenu.SetActive(false);
         buttonClickSound = GameObject.Find("InventoryCanvas").GetComponent<AudioSource>();
+        inventoryTutorial.SetActive(false);
+        tutorialShown = false;
+
+        // Make inventory empty at the start of level_0
+        for (int i = 0; i < itemSlot.Length; i++) {
+            itemSlot[i].EmptySlot();
+        }
     }
 
     // Update is called once per frame
     void Update() {
+        if (!tutorialShown && itemSlot[0].itemName != "" && itemSlot[1].itemName == "") {
+            inventoryTutorial.SetActive(true);
+            if (Input.anyKeyDown) {
+                inventoryTutorial.SetActive(false);
+                tutorialShown = true;
+            }
+        }
+
         if ((Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Escape)) && isActive) {
             CloseInventory();
         } else if (Input.GetKeyDown(KeyCode.I) && !isActive) {
